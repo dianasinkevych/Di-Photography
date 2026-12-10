@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Di Photography — фотограф у Львові</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <!-- Лого видно одразу, тому без loading="lazy" -->
+        <img class="logo" src="img/logo_black.svg" alt="Di Photography" width="140" height="90">
+
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Відкрити меню"><span></span></label>
+
+        <div class="menu-panel">
+            <nav>
+                <a href="#home">Головна</a>
+                <a href="#services">Послуги</a>
+                <a href="#portfolio">Портфоліо</a>
+                <a href="#prices">Ціни</a>
+                <a href="#about">Про мене</a>
+                <a href="#reviews">Відгуки</a>
+                <a href="#contacts">Контакти</a>
+            </nav>
+
+            <a class="phone" href="tel:+380960676767">+380960676767</a>
+            <nav class="socials">
+                <p><img src="img/insta.svg" alt="Inst" width="24" height="24"></p>
+                <p><img src="img/telegram.svg" alt="Tg" width="24" height="24"></p>
+                <p><img src="img/pinterest.svg" alt="Pin" width="24" height="24"></p>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <video class="hero-video"
+                   autoplay muted loop playsinline
+                   preload="metadata"
+                   poster="img/background.jpg">
+                <source src="img/background.mp4" type="video/mp4">
+            </video>
+            <h1>Lviv / події, портрети, тварини</h1>
+            <p class="scroll">scroll</p>
+            <p class="arrow">↓</p>
+        </section>
+
+        <section id="services">
+            <h2>Послуги</h2>
+            <p>У кожен пакет вже входить консультація, безпосередньо зйомка та професійна обробка кадрів. Фінальна ціна формується залежно від обраного місця, тривалості та ваших побажань — усі нюанси ми узгоджуємо індивідуально перед записом.</p>
+
+            <article>
+                <div class="service__photo">
+                    <img src="img/services-events.webp" alt="" width="640" height="576" loading="lazy" decoding="async"></div>
+                <h3>Фотозйомка заходів</h3>
+                <p>Це найкращий спосіб зберегти живі емоції, драйв та щирі посмішки з вашого концерту, дня народження чи важливої події.</p>
+            </article>
+            <article>
+                <div class="service__photo">
+                    <img src="img/services-portrait.webp" alt="" width="640" height="576" loading="lazy" decoding="async"></div>
+                    <h3>Портрет</h3>
+                    <p>Фотосесія для портрету — це ідеальна можливість розкрити свою індивідуальність, підкреслити красу та зберегти ваш особливий образ у професійних кадрах.</p>
+</article>
+            <article>
+                <div class="service__photo">
+                    <img src="img/services-pets.webp" alt="" width="640" height="576" loading="lazy" decoding="async"></div>
+                    <h3>Тварини</h3>
+                    <p>Чудовий спосіб зафіксувати живі емоції, щиру дружбу та непосидючий характер вашого улюбленця на пам'ять.</p>
+</article>
+        </section>
+
+        <section id="portfolio">
+            <h2>Портфоліо</h2>
+            <p>Кожна фотосесія — це можливість розповісти свою історію через світло, колір і настрій. Оберіть тему, яка найбільше відображає вас: подію, що залишиться у пам'яті, або портрет, який передасть ваш характер і емоції.</p>
+
+            <h3>Подія</h3>
+            <h3 class="active">Портрет</h3>
+            <h3>Тварини</h3>
+
+            <img src="img/portf-1.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-2.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-3.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-4.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-8.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-9.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-7.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-5.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+            <img src="img/portf-6.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+        </section>
+
+        <section id="prices">
+            <h2>Ціни</h2>
+
+            <div class="plans">
+
+                <article class="plan">
+                    <h3 class="plan__name">Зйомка заходів</h3>
+                    <p class="plan__price">800 <span>грн/год</span></p>
+                    <ul class="plan__list">
+                        <li>Мінімум 2 години</li>
+                        <li>40–50 фото за годину</li>
+                        <li>Базова та професійна ретуш</li>
+                    </ul>
+                    <a class="btn btn--ghost plan__btn" href="#contacts" aria-label="Замовити зйомку заходу">Замовити зйомку</a>
+                </article>
+
+                <article class="plan plan--featured">
+                    <span class="plan__badge">Найпопулярніший</span>
+                    <h3 class="plan__name">Портрет</h3>
+                    <p class="plan__price">600 <span>грн/год</span></p>
+                    <ul class="plan__list">
+                        <li>Мінімум 1 година</li>
+                        <li>20–25 фото за годину</li>
+                        <li>Ретуш та кольорокорекція</li>
+                    </ul>
+                    <a class="btn btn--accent plan__btn" href="#contacts">Замовити портрет</a>
+                </article>
+
+                <article class="plan">
+                    <h3 class="plan__name">Тварини</h3>
+                    <p class="plan__price">500 <span>грн/год</span></p>
+                    <ul class="plan__list">
+                        <li>Мінімум 1 година</li>
+                        <li>15–20 фото за годину</li>
+                        <li>Ретуш найвиразніших моментів</li>
+                    </ul>
+                    <a class="btn btn--ghost plan__btn" href="#contacts" aria-label="Замовити зйомку тварин">Замовити зйомку</a>
+                </article>
+
+            </div>
+            <!---------------------------------------------------------------------------------------------------------------->
+            <h3 class="rules">Правила оплати</h3>
+            <div class="table-wrap">
+                <table class="pay-table">
+                    <caption>⬑ Порядок оплати залежно від суми замовлення ⬏</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Сума замовлення</th>
+                            <th scope="col">У день зйомки</th>
+                            <th scope="col">Після перегляду фото в галереї</th>
+                            <th scope="col">Оригінали фото</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row">до 3000 грн</th>
+                            <td>100%</td>
+                            <td>—</td>
+                            <td>після оплати</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">від 3001 грн</th>
+                            <td>50%</td>
+                            <td>50%</td>
+                            <td>після повної оплати</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!---------------------------------------------------------------------------------------------------------------->
+            <ul>
+                <li>Для юридичних осіб розрахунок здійснюється відповідно до умов договору.</li>
+                <li>Зйомки без передоплати не запускаються в роботу — вони чемно чекають своєї черги після оплати.</li>
+                <li>Усі фотографії проходять базову корекцію кольору, світла та геометрії.</li>
+                <li>Ви отримуєте знімки у високій якості.</li>
+                <li>За потреби надаються також оптимізовані версії для Instagram, Booking чи інших платформ, а також у потрібних вам розмірах.</li>
+            </ul>
+        </section>
+
+        <section id="about">
+            <img src="img/about.webp" alt="" width="520" height="800" loading="lazy" decoding="async">
+            <div>
+                <h2>Про мене</h2>
+                <p>Фотографія для мене – це не просто кадр, а спосіб зберегти емоцію, яку хочеться переживати знову і знову. Ще з дитинства я брала камеру до рук, намагаючись зловити моменти, які здавалися особливими. З часом це переросло у справжню пристрасть – створювати історії через світло, колір і рух.</p>
+                <p>Я вірю, що мистецтво народжується у співпраці. Кожна фотосесія – це діалог між мною та вами, де ми разом шукаємо найкращий спосіб показати вашу унікальність. Моя мета – щоб ви відчули себе частиною творчого процесу й отримали не просто фото, а маленькі витвори мистецтва, які розповідають вашу історію.</p>
+            </div>
+        </section>
+
+        <section id="reviews">
+            <h2>Відгуки</h2>
+            <div>
+                <article>
+                    <h3>Юлія Кравець</h3>
+                    <p>Дуже сподобалося, як пройшла фотосесія! Все було легко й невимушено, а результат перевершив очікування — фото виглядають професійно й водночас дуже щиро.</p>
+                </article>
+                <article>
+                    <h3>Олександр Гнатюк</h3>
+                    <p>Замовляв зйомку заходу, і залишився в захваті. Всі ключові моменти збережені, ретуш якісна, а фото передають атмосферу вечора. Рекомендую!</p>
+                </article>
+                <article>
+                    <h3>Ірина Поліщук</h3>
+                    <p>Портретна зйомка була чудовим досвідом. Фотограф допоміг розслабитися перед камерою, і кадри вийшли дуже природні. Обробка — на високому рівні.</p>
+                </article>
+                <article>
+                    <h3>Дмитро Сидоренко</h3>
+                    <p>Знімали мого песика, і фото просто неймовірні! Видно характер і грайливість, кожен кадр — маленька історія. Дуже вдячний за терпіння й увагу до деталей.</p>
+                </article>
+            </div>
+
+            <!---------------------------------------------------------------------------------------------------------------->
+            <form class="form" action="https://formspree.io/f/xdegeebb" method="post">
+                <h3 class="form__title">Залишити відгук</h3>
+
+                <!-- Службові поля: тема листа та пастка для спам-ботів (людина її не бачить) -->
+                <input type="hidden" name="_subject" value="Новий відгук з сайту Di Photography">
+                <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <fieldset class="form__group">
+                    <legend class="form__legend">Ваші контакти</legend>
+
+                    <label class="form__label" for="name">Ім'я та прізвище</label>
+                    <input class="form__field" type="text" id="name" name="name"
+                           placeholder="Олена Коваль"
+                           pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ'’ \-]{2,60}"
+                           title="Від 2 до 60 символів: літери, пробіл, апостроф або дефіс"
+                           required>
+
+                    <label class="form__label" for="email">Електронна пошта</label>
+                    <input class="form__field" type="email" id="email" name="email"
+                           placeholder="name@example.com" required>
+                </fieldset>
+
+                <fieldset class="form__group">
+                    <legend class="form__legend">Про зйомку</legend>
+
+                    <label class="form__label" for="service">Вид зйомки</label>
+                    <select class="form__field" id="service" name="service">
+                        <option value="">Не вказано</option>
+                        <option value="event">Фотозйомка заходів</option>
+                        <option value="portrait">Портрет</option>
+                        <option value="pets">Тварини</option>
+                    </select>
+
+                    <label class="form__label" for="date">Дата зйомки</label>
+                    <input class="form__field" type="date" id="date" name="date">
+                </fieldset>
+
+                <!-- Один варіант із п'яти: однаковий name, різні id -->
+                <fieldset class="form__group">
+                    <legend class="form__legend">Ваша оцінка (від 1 до 5)</legend>
+
+                    <input class="form__choice" type="radio" id="rate-1" name="rating" value="1" required>
+                    <label class="form__choice-label" for="rate-1">1</label>
+
+                    <input class="form__choice" type="radio" id="rate-2" name="rating" value="2" required>
+                    <label class="form__choice-label" for="rate-2">2</label>
+
+                    <input class="form__choice" type="radio" id="rate-3" name="rating" value="3" required>
+                    <label class="form__choice-label" for="rate-3">3</label>
+
+                    <input class="form__choice" type="radio" id="rate-4" name="rating" value="4" required>
+                    <label class="form__choice-label" for="rate-4">4</label>
+
+                    <input class="form__choice" type="radio" id="rate-5" name="rating" value="5" required>
+                    <label class="form__choice-label" for="rate-5">5</label>
+                </fieldset>
+
+                <label class="form__label" for="review">Відгук</label>
+                <textarea class="form__field" id="review" name="review" rows="5"
+                          minlength="5" maxlength="500"
+                          placeholder="Розкажіть, як пройшла зйомка" required></textarea>
+
+                <!-- Згода: обов'язкова галочка -->
+                <p class="form__check">
+                    <input class="form__choice" type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">Погоджуюсь на обробку персональних даних</label>
+                </p>
+
+                <button class="form__submit" type="submit">Надіслати відгук</button>
+            </form>
+        </section>
+        <!---------------------------------------------------------------------------------------------------------------->
+
+        <section id="contacts">
+            <h2>Контакти</h2>
+            <p>Ви можете обрати той спосіб зв'язку, який вам найбільше підходить і зручний саме для вас і ми зможемо домовитися про деталі зйомки чи просто обговорити ідеї.</p>
+
+            <address>
+                <p><img class="icon" src="img/insta.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><small>Instagram</small><strong>@Di_photography</strong></p>
+                <p><img class="icon" src="img/telegram.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><small>Telegram</small><strong>@DiPhotographer</strong></p>
+                <p><img class="icon" src="img/pinterest.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><small>Pinterest</small><strong>@Di.photography</strong></p>
+                <p><img class="icon" src="img/phone.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><small>Телефон</small><strong>+380960676767</strong></p>
+                <p><img class="icon" src="img/mail.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><small>Email</small><strong>diana.photo21@gmail.com</strong></p>
+            </address>
+        </section>
+
+    </main>
+
+    <footer>
+        <img class="logo" src="img/logo_white.svg" alt="Di Photography" width="160" height="110" loading="lazy" decoding="async">
+        <p class="tagline">Фотограф | Львів</p>
+        <h3>Контакти</h3>
+        <address>
+            <p>+380960676767</p>
+            <p>diana.photo21@gmail.com</p>
+        </address>
+
+        <nav class="socials">
+            <p><img src="img/insta.svg" alt="Inst" width="24" height="24" loading="lazy" decoding="async"></p>
+            <p><img src="img/telegram.svg" alt="Tg" width="24" height="24" loading="lazy" decoding="async"></p>
+            <p><img src="img/pinterest.svg" alt="Pin" width="24" height="24" loading="lazy" decoding="async"></p>
+        </nav>
+    </footer>
+
+</body>
+</html>

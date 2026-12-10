@@ -1,0 +1,1203 @@
+:root {
+    --text: #222023;
+    --muted: #808080;
+    --bg: #ececec;
+    --block: #d9d9d9;
+    --red: #d9071a;
+    --dark: #191919;
+    --side-w: 320px;
+    --gutter: 80px;
+
+    /* Відступи: крок 8 */
+    --sp-1: 8px;
+    --sp-2: 16px;
+    --sp-3: 24px;
+    --sp-4: 32px;
+    --sp-5: 48px;
+
+    /* Радіуси */
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-pill: 999px;
+
+    /* Лінії та тінь */
+    --line: #cfcfcf;
+    --shadow: 0 2px 6px rgba(34, 32, 35, .06),
+              0 18px 30px rgba(34, 32, 35, .10);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Comfortaa", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+#services article, #prices article, #portfolio h3, #portfolio img,
+#reviews article, #contacts address p, footer > *, #about > div {
+    min-width: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+.logo {
+    display: block;
+    width: 140px;
+    height: auto;
+}
+
+.socials {
+    display: flex;
+    gap: var(--sp-3);
+    padding-left: 24px;
+}
+
+    .socials p {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid currentColor;
+        border-radius: var(--r-sm);
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .socials img {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+
+header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--side-w);
+    padding: 40px 0 40px 60px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+    header .logo {
+        flex-shrink: 0;
+        margin-bottom: var(--sp-4);
+    }
+
+    header nav:not(.socials) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-3);
+        margin-top: var(--sp-1);
+        font-size: 20px;
+    }
+
+.phone {
+    width: 216px;
+    margin: auto 0 var(--sp-1);
+    padding-bottom: var(--sp-1);
+    border-bottom: 1px solid var(--text);
+    text-align: center;
+    font-size: 16px;
+}
+
+main, footer {
+    margin-left: var(--side-w);
+}
+
+section {
+    padding: 90px var(--gutter) 30px;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-5);
+    font-size: 32px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--block);
+    padding-bottom: var(--sp-3);
+}
+
+    h2::before {
+        content: "";
+        width: 54px;
+        height: 3px;
+        background: var(--text);
+        border-radius: var(--r-pill);
+    }
+
+section > h2 + p {
+    max-width: 792px;
+    margin-bottom: var(--sp-5);
+    font-size: 16px;
+}
+
+#services, #prices, #portfolio {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+    #services > :not(article),
+    #prices > :not(article),
+    #portfolio > h2 {
+        flex: 0 0 100%;
+    }
+
+    #services > p,
+    #portfolio > p {
+        flex: 1 1 100%;
+        max-width: none;
+        margin-right: max(0px, calc(100% - 792px));
+    }
+
+#home {
+    position: relative;
+    height: 100vh;
+    min-height: 880px;
+    padding: 40px 56px;
+    background-color: #9a9aa8;
+    background-image: url("../img/background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    overflow: hidden;
+}
+
+    #home .hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    #home::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 18, 32, .55);
+        z-index: 1;
+    }
+
+    #home h1 {
+        position: relative;
+        z-index: 2;
+        font-size: 40px;
+        font-weight: 400;
+    }
+
+    #home .scroll,
+    #home .arrow {
+        z-index: 2;
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    #home .hero-video {
+        display: none;
+    }
+}
+ 
+
+
+.scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 114px;
+    transform: translateX(-50%);
+    font-size: 15px;
+}
+
+.arrow {
+    position: absolute;
+    left: 50%;
+    bottom: var(--gutter);
+    transform: translateX(-50%);
+    font-size: 18px;
+}
+
+#services article {
+    position: relative;          /**/
+    flex: 0 0 calc(100% / 3);
+    padding-top: var(--sp-1);
+    padding-left: var(--sp-1);
+    padding-right: var(--sp-1);
+    padding-bottom: var(--sp-3);
+    background: #ffffff;
+    border: 1px solid #cfcfcf;
+    border-radius: var(--r-sm);
+    transition: transform .25s ease, box-shadow .25s ease;  /**/
+}
+
+    .service__photo {
+        overflow: hidden;
+        border-radius: var(--r-sm);
+    }
+
+    #services article img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / .9;
+        object-fit: cover;
+        background: var(--block);
+        border-radius: var(--r-sm);
+        transition: transform .35s ease;
+    }
+
+    #services h3 {
+        margin: 22px 16px 14px;
+        font-size: 24px;
+        font-weight: 400;
+    }
+
+    #services article p {
+        margin: 0 var(--sp-2);
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+#portfolio {
+    gap: 24px;
+}
+    #portfolio h2 {
+        margin-bottom: var(--sp-4);
+    }
+
+    #portfolio h3,
+    #portfolio img {
+        flex: 0 0 calc((100% - 48px) / 3);
+    }
+
+    #portfolio h3 {
+        border-bottom: 1px solid var(--block);
+        margin-bottom: 18px;
+        padding-bottom: 2px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 300;
+        cursor: pointer;
+        text-decoration: underline 2px transparent;
+        text-decoration-skip-ink: none;
+        text-underline-offset: 10px;
+        transition: color .2s ease, text-decoration-color .2s ease;
+    }
+
+        #portfolio h3.active {
+            text-decoration-color: currentColor;
+        }
+
+    #portfolio img {
+        display: block;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        background: var(--block);
+        border-radius: var(--r-sm);
+    }
+
+    #prices .rules {
+        margin: var(--sp-5) 0 var(--sp-3);
+        font-size: 32px;
+        font-weight: 400;
+    }
+
+    #prices > ul {
+        padding-left: var(--sp-2);
+        font-size: 16px;
+    }
+
+    #prices > ul > li {
+        margin-bottom: var(--sp-2);
+    }
+
+
+/* Базова кнопка: розмір, форма, поведінка */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-1);
+    padding: 14px var(--sp-4);
+    border: 2px solid transparent;
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease,
+                border-color .2s ease, transform .18s ease;
+}
+
+/* Варіанти: тільки кольори */
+.btn--primary { background: var(--text); color: #fff; }
+.btn--primary:hover { background: #000; }
+
+.btn--accent { background: var(--red); color: #fff; }
+.btn--accent:hover { background: #b50616; }
+
+.btn--ghost { border-color: var(--line); color: var(--text); }
+.btn--ghost:hover { border-color: var(--text); background: var(--bg); }
+
+/* Спільні стани для всіх варіантів */
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Тарифні пакети */
+.plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    align-items: stretch;           /* усі пакети однакової висоти */
+}
+
+.plan {
+    position: relative;
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-4);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    transition: background .25s ease, border-color .25s ease,
+                transform .2s ease, box-shadow .2s ease;
+}
+
+/* Зміна фону при наведенні */
+.plan:hover {
+    background: var(--bg);
+    border-color: var(--text);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.plan__name {
+    margin: 0 0 var(--sp-1);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.plan__price {
+    margin: 0 0 var(--sp-3);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+    .plan__price span {
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--muted);
+    }
+
+.plan__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    margin: 0 0 var(--sp-3);
+    list-style: none;
+}
+
+    .plan__list li {
+        position: relative;
+        padding-left: var(--sp-3);
+        color: var(--muted);
+    }
+
+        .plan__list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+        }
+
+.plan__btn { margin-top: auto; }     /* кнопки в одну лінію знизу */
+
+/* Виділений пакет */
+.plan--featured {
+    border: 2px solid var(--red);
+}
+
+.plan__badge {
+    position: absolute;
+    top: -14px;
+    left: var(--sp-4);
+    padding: 5px 14px;
+    background: var(--red);
+    color: #fff;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Повага до налаштувань: рух вимкнено - прибираємо анімації */
+@media (prefers-reduced-motion: reduce) {
+    .plan, .btn { transition: none; }
+    .plan:hover, .btn:hover { transform: none; }
+}
+
+.table-wrap {
+    margin-bottom: var(--sp-4);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--block);
+    border: 1px solid #cfcfcf;
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow);
+}
+
+.pay-table {
+    width: 100%;
+    min-width: 600px; /* вужче за цю ширину вмикається гортання */
+    border-collapse: collapse; /* прибирає подвійні рамки між комірками */
+    font-size: 16px;
+}
+
+    .pay-table caption {
+        caption-side: bottom;
+        padding: var(--sp-2) var(--sp-3);
+        font-size: 14px;
+        color: var(--muted);
+        text-align: left;
+    }
+
+    .pay-table th,
+    .pay-table td {
+        padding: var(--sp-2) var(--sp-3);
+        text-align: left;
+    }
+
+    .pay-table thead th {
+        background: var(--text);
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .pay-table tbody th {
+        font-weight: 500;
+    }
+
+    .pay-table tbody tr:nth-child(even) {
+        background: var(--bg);
+    }
+
+#about {
+    display: flex;
+    column-gap: var(--sp-3);
+    align-items: flex-start;
+}
+
+    #about > div {
+        flex: 1;
+    }
+
+    #about > img {
+        flex: 0 0 260px;
+        width: 260px;
+        height: 400px;
+        object-fit: cover;
+        background: var(--block);
+        border-radius: var(--r-sm);
+    }
+
+    #about h2 {
+        margin-bottom: var(--sp-3);
+        border-bottom: 1px solid var(--block);
+        padding-bottom: var(--sp-2);
+    }
+
+    #about p {
+        max-width: none;
+        margin-bottom: var(--sp-3);
+        font-size: 20px;
+        font-weight: 300;
+    }
+
+#reviews {
+    padding-inline: 0;
+}
+
+    #reviews > h2 {
+        margin-inline: var(--gutter);
+    }
+
+    #reviews div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp-4);
+        padding: var(--sp-4);
+        background: var(--block);
+    }
+
+    #reviews article {
+        flex: 0 0 calc((100% - 96px) / 4);
+        padding: var(--sp-3);
+        background: #fff;
+        border-radius: var(--r-sm);
+        box-shadow: var(--shadow);
+        transition: transform .25s ease;
+    }
+
+    #reviews h3 {
+        margin-bottom: var(--sp-1);
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    #reviews article p {
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+.form {
+    width: min(560px, calc(100% - 2 * var(--gutter)));
+    margin: var(--sp-5) auto 0;
+    padding: var(--sp-4);
+    background: var(--block);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow);
+}
+
+/* #reviews потрібен, щоб перебити правило "#reviews h3" вище */
+#reviews .form__title {
+    margin-bottom: var(--sp-3);
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.form__group {
+    margin: 0 0 var(--sp-2);
+    padding: 0;
+    border: 0; /* прибираємо рамку fieldset за замовчуванням */
+}
+
+.form__legend {
+    margin-bottom: var(--sp-2);
+    padding: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.form__label {
+    display: block; /* підпис завжди над полем */
+    margin-bottom: var(--sp-1);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.form__field {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--sp-2);
+    padding: var(--sp-2) var(--sp-2); /* висота поля від 44px */
+    font: inherit;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid #cfcfcf;
+    border-radius: var(--r-sm);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .form__field::placeholder {
+        color: var(--muted);
+    }
+
+textarea.form__field {
+    resize: vertical;
+}
+
+/* Поле у фокусі: видно, куди зараз пише людина (контур не прибрано, а замінено) */
+.form__field:focus {
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(34, 32, 35, .2);
+}
+
+/* Помилку підсвічуємо лише після того, як людина спробувала ввести значення чи надіслати форму */
+.form__field:user-invalid {
+    border-color: var(--red);
+}
+
+/* Радіокнопки та галочка */
+.form__choice {
+    width: 20px;
+    height: 20px;
+    margin: 0 var(--sp-1) 0 0;
+    vertical-align: middle;
+    accent-color: var(--red);
+    cursor: pointer;
+}
+
+    .form__choice:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+    }
+
+.form__choice-label {
+    display: inline-block;
+    margin-right: var(--sp-2);
+    padding: var(--sp-1) 0; /* зона для пальця від 44px */
+    vertical-align: middle;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.form__check {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-1);
+    margin: var(--sp-1) 0 var(--sp-3);
+    font-size: 16px;
+}
+
+    .form__check .form__choice {
+        flex: none;
+        margin: 2px 0 0;
+    }
+
+    .form__check label {
+        cursor: pointer;
+    }
+
+.form__submit {
+    display: block;
+    width: 100%;
+    padding: var(--sp-2) var(--sp-3);
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--red);
+    border: 0;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+    .form__submit:hover {
+        background: #b50616;
+    }
+
+    .form__submit:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+    }
+
+/* Пастка для спам-ботів: людина цього поля не бачить */
+.form__trap {
+    position: absolute;
+    left: -9999px;
+}
+
+#contacts {
+    padding-inline: 0;
+    padding-bottom: 0;
+}
+
+    #contacts > h2,
+    #contacts > p {
+        margin-inline: var(--gutter);
+    }
+
+        #contacts > h2 + p {
+            margin-bottom: var(--sp-4);
+        }
+
+    #contacts address {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 60px;
+        background: var(--block);
+        font-style: normal;
+    }
+
+        #contacts address p {
+            position: relative;  
+            flex: 0 0 calc((100% - 4px) / 3);
+            min-height: 152px;
+            padding: var(--sp-2) var(--sp-3);
+            background: var(--bg);
+            border-radius: var(--r-sm);
+        }
+
+            #contacts address p:nth-child(n + 4) {
+                flex-basis: calc((100% - 2px) / 2);
+            }
+
+    #contacts .icon {
+        position: absolute;
+        top: var(--sp-2);
+        right: var(--sp-3);
+        width: 40px;
+        height: 40px;
+    }
+
+    #contacts small {
+        display: block;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    #contacts strong {
+        display: block;
+        margin-top: var(--sp-2);
+        font-size: 20px;
+        font-weight: 400;
+    }
+
+    #contacts address p:nth-child(4) strong {
+        font-size: 36px;
+    }
+
+    #contacts address p:nth-child(5) strong {
+        font-size: 20px;
+    }
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 64px;
+    padding: 64px;
+    background-color: var(--dark);
+    background-image: linear-gradient(rgba(25, 25, 25, .7), rgba(25, 25, 25, .7)),
+    url("../img/footer.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+}
+
+    footer > * {
+        flex: 0 0 calc((100% - 64px) / 2);
+    }
+
+    footer .logo {
+        order: 1;
+        height: 110px;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    footer .tagline {
+        order: 3;
+        margin-top: var(--sp-3);
+        font-size: 16px;
+    }
+
+    footer h3 {
+        order: 2;
+        font-size: 24px;
+        font-weight: 400;
+    }
+
+    footer address {
+        order: 4;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-2);
+        margin: var(--sp-2) 0;
+        font-size: 16px;
+        font-style: normal;
+    }
+
+    footer .socials {
+        order: 5;
+        margin-left: auto;
+    }
+
+        footer .socials p {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        footer .socials img {
+            filter: invert(1);
+        }
+ 
+
+html { scroll-behavior: smooth; }
+
+header a { color: inherit; text-decoration: none; }
+.phone { display: block; }
+
+.menu-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.nav-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.burger { display: none; }
+
+@media (max-width: 1200px) {
+    :root { --side-w: 280px; --gutter: 48px; }
+
+    header { padding-left: var(--sp-4); }
+
+    h2 { font-size: 28px; }
+    #home h1 { font-size: 34px; }
+
+    .plans { gap: var(--sp-3); }
+    .plan { padding: var(--sp-3); }
+    .plan__badge { left: var(--sp-3); }
+    .plan__price { font-size: 36px; }
+    #prices .rules { font-size: 28px; }
+
+    #reviews article { flex-basis: calc((100% - 32px) / 2); }   /* 4 -> 2 колонки */
+
+    #about > img { flex-basis: 220px; width: 220px; }
+}
+
+@media (max-width: 900px) {
+    :root { --gutter: 32px; }
+
+    html { scroll-padding-top: 72px; }
+
+    header {
+        inset: 0 0 auto 0;
+        width: 100%;
+        height: 72px;
+        padding: 0 var(--sp-4);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+    }
+    header .logo { width: 76px; margin-bottom: 0; }
+
+    main, footer { margin-left: 0; }
+    main { margin-top: 72px; }
+
+    .burger {
+        display: block;
+        position: relative;
+        width: 28px;
+        height: 20px;
+        cursor: pointer;
+    }
+    .nav-toggle:focus-visible + .burger {
+        outline: 3px solid var(--red);
+        outline-offset: 6px;
+        border-radius: var(--r-sm);
+    }
+    .burger span,
+    .burger span::before,
+    .burger span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 28px;
+        height: 3px;
+        background: var(--text);
+        border-radius: var(--r-sm);
+        transition: transform .25s ease, background .25s ease, top .25s ease;
+    }
+    .burger span         { top: 9px; }
+    .burger span::before { top: -9px; }
+    .burger span::after  { top: 9px; }
+
+    .menu-panel {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex: none;
+        max-height: calc(100vh - 72px);
+        overflow-y: auto;
+        padding: var(--sp-1) var(--sp-3) var(--sp-3);
+        background: #fff;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
+        visibility: hidden;
+        transform: translateY(calc(-100% - 72px));
+        transition: transform .3s ease, visibility .3s ease;
+    }
+
+    header nav:not(.socials) { gap: 0; margin-top: 0; }
+    header nav:not(.socials) a { display: block; padding: var(--sp-2) 0; } 
+
+    .phone { margin: var(--sp-2) 0; padding: var(--sp-2) 0; }
+    .socials { padding-left: 0; gap: var(--sp-2); }
+    .socials p { width: 44px; height: 44px; }
+
+    .nav-toggle:checked ~ .menu-panel { visibility: visible; transform: translateY(0); }
+    .nav-toggle:checked ~ .burger span         { background: transparent; }
+    .nav-toggle:checked ~ .burger span::before { top: 0; transform: rotate(45deg); }
+    .nav-toggle:checked ~ .burger span::after  { top: 0; transform: rotate(-45deg); }
+
+    section { padding: 64px var(--gutter) var(--sp-3); }
+    #home { height: auto; min-height: calc(100vh - 72px); padding: 32px; }
+
+    .plan { flex: 1 1 100%; }
+    .plan--featured { order: -1; }   /* на смартфоні головний пакет - угорі */
+
+    #about { flex-direction: column; align-items: stretch; row-gap: 24px; }
+    #about > img {
+        flex: none;
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 13 / 20;    
+        object-position: top;       
+    }
+    #about > div { flex: none; }
+
+    #contacts address { padding: var(--sp-4); }
+    #contacts address p,
+    #contacts address p:nth-child(n + 4) { flex: 1 1 calc(50% - 2px); }
+    #contacts strong { overflow-wrap: anywhere; }
+
+    footer { padding: var(--sp-5) var(--sp-4); column-gap: var(--sp-4); }
+    footer > * { flex-basis: calc((100% - var(--sp-4)) / 2); }
+}
+
+
+@media (max-width: 600px) {
+    :root { --gutter: 16px; }
+
+    header { padding: 0 var(--sp-2); }
+    .menu-panel { padding: var(--sp-1) var(--sp-2) var(--sp-3); }
+
+    section { padding: var(--sp-5) var(--gutter) var(--sp-2); }
+    #home { padding: var(--sp-3) var(--sp-2); }
+
+    #home h1 { font-size: 30px; }
+    h2 { gap: var(--sp-2); margin-bottom: var(--sp-3); font-size: 24px; }
+    h2::before { width: var(--sp-4); }
+    section > h2 + p { margin-bottom: var(--sp-4); }
+
+    #services article { flex-basis: 100%; }
+    #services article img { aspect-ratio: 16 / 10; }
+    #services h3 { margin: var(--sp-2) var(--sp-2) var(--sp-2); font-size: 20px; }
+    #services article p { margin: 0 var(--sp-2); font-size: 16px; }
+
+    #portfolio { gap: var(--sp-2); }
+        #portfolio h3 {
+            flex-basis: calc((100% - 2 * var(--sp-2)) / 3);
+            font-size: 16px;
+            text-underline-offset: var(--sp-1);
+        }
+    #portfolio img {
+        flex-basis: calc((100% - var(--sp-2)) / 2);
+    }
+    #portfolio h3.active { text-underline-offset: var(--sp-1); }
+
+    .plan { padding: var(--sp-3) 20px; }
+    .plan__badge { left: 20px; }
+    #prices .rules { margin: var(--sp-4) 0 var(--sp-2); font-size: 24px; }
+    #prices > ul { padding-left: var(--sp-2); }
+    .pay-table th,
+    .pay-table td,
+    .pay-table caption { padding: var(--sp-2) var(--sp-2); }
+
+    #about p { font-size: 16px; }
+
+    #reviews div { gap: var(--sp-2); padding: var(--sp-2); }
+    #reviews article { flex-basis: 100%; padding: var(--sp-2); }
+    #reviews article p { font-size: 16px; }
+    #reviews::after { height: 200px; margin-top: var(--sp-4); }
+
+    #contacts address { padding: var(--sp-2); }
+    #contacts address p,
+    #contacts address p:nth-child(n + 4) { flex: 1 1 100%; }
+    #contacts address p { min-height: 0; }
+    #contacts .icon { width: var(--sp-4); height: var(--sp-4); }
+    #contacts address p:nth-child(4) strong { font-size: 28px; }
+    #contacts address p:nth-child(5) strong { font-size: 18px; }
+
+    footer { padding: 40px var(--sp-2); column-gap: 0; row-gap: var(--sp-2); }
+    footer > * { flex: 0 0 100%; }
+    footer .logo { height: 72px; }
+    footer .tagline {
+        order: 2;
+        margin-top: 0;
+        font-size: 14px;
+    }
+    footer h3 { order: 3; margin-top: var(--sp-2); font-size: 20px; }
+    footer address { margin: 0; }
+    footer .socials { margin-left: 0; padding-left: 0; }
+}
+
+
+/* Поява першого екрана: знизу вгору */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Тільки прозорість: для .scroll і .arrow, бо в них уже є свій transform (центрування) */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Кільце, що розходиться від кнопки */
+@keyframes ring {
+    from {
+        opacity: .55;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.18, 1.6);
+    }
+}
+
+/* --- Перший екран --- */
+#home h1 {
+    animation: fade-up .6s ease-out both;
+}
+
+#home .scroll {
+    animation: fade-in .6s ease-out .5s both;
+}
+
+#home .arrow {
+    animation: fade-in .6s ease-out .7s both;
+}
+
+/* --- Кнопка "Замовити портрет": постійна анімація --- */
+/* Анімуємо кільце-псевдоелемент, а не саму кнопку: так hover-підйом .btn не конфліктує з анімацією transform */
+.btn--accent {
+    position: relative;
+}
+
+    .btn--accent::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--red);
+        border-radius: inherit;
+        opacity: 0; /* поза анімацією кільця не видно */
+        pointer-events: none;
+        animation: ring 2.4s ease-out infinite;
+    }
+
+    .btn--accent:hover::after {
+        animation: none;
+    }
+
+/* --- Меню (тільки десктоп): лінія росте зліва направо --- */
+@media (min-width: 900px) {
+    header nav:not(.socials) a {
+        position: relative;
+        align-self: flex-start; /* ширина по тексту, а не на весь рядок */
+        transition: color .2s ease;
+    }
+
+        header nav:not(.socials) a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 2px;
+            background: var(--red);
+            border-radius: var(--r-pill);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease-out;
+        }
+
+        header nav:not(.socials) a:hover,
+        header nav:not(.socials) a:focus-visible {
+            color: var(--red);
+        }
+
+            header nav:not(.socials) a:hover::after,
+            header nav:not(.socials) a:focus-visible::after {
+                transform: scaleX(1);
+            }
+}
+
+/* --- Наведення мишкою: лише там, де вона є (на телефоні hover "залипає" після дотику) --- */
+@media (hover: hover) {
+    /* Послуги: картка піднімається, фото збільшується всередині рамки */
+    #services article:hover {
+        z-index: 1; /* тінь поверх сусідніх карток */
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+    }
+
+        #services article:hover img {
+            transform: scale(1.06);
+        }
+
+    /* Портфоліо: підсвічування категорії */
+    #portfolio h3:hover {
+        color: var(--red);
+        text-decoration-color: currentColor;
+    }
+
+    /* Відгуки: картка збільшується */
+    #reviews article:hover {
+        position: relative;
+        z-index: 1;
+        transform: scale(1.03);
+    }
+}
+
+/* --- Повага до налаштувань системи: рух вимкнено --- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
