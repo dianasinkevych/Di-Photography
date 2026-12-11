@@ -649,7 +649,7 @@ textarea.form__field {
 
 /* Радіокнопки та галочка */
 .form__choice {
-    width: 20px;
+    width: 16px;
     height: 20px;
     margin: 0 var(--sp-1) 0 0;
     vertical-align: middle;
